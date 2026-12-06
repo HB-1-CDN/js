@@ -1,4 +1,4 @@
-/* Version: V_09_a | production_9_16_0 - 06.12. 2026 - 12:00:51 */
+/* Version: V_09_a | production_9_16_0 - 06.12. 2026 - 18:55:06 */
 /* Prechod jadra Prebidu: v cyklu reloadingu po cyklu na jinem jadru vycistit pbjs a pbjsChunk a pouzit config tohoto masteru */
 (function(){
     try{
@@ -13,20 +13,32 @@
         window.pbjsChunk = [];
         var imHbCsHead = document.getElementsByTagName("head")[0];
         if(!imHbCsHead){ return; }
+        var imHbCsHadOwn = Object.prototype.hasOwnProperty.call(imHbCsHead, "appendChild");
         var imHbCsAppend = imHbCsHead.appendChild;
         var imHbCsRe = /(\/tmp\/js\/10008\/)[^\/?#]+(\.min\.js)/;
-        imHbCsHead.appendChild = function(n){
+        var imHbCsWrap;
+        /* obal odstranit jen kdyz je na head porad nas, driv existujici vlastni appendChild elementu head vratit */
+        var imHbCsRestore = function(){
             try{
-                if(n && (n.tagName === "SCRIPT") && (n.id === "imHbConfig") && n.src && imHbCsRe.test(n.src) && (n.src.indexOf("/HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1200.min.js") < 0)){
+                if(imHbCsHead.appendChild !== imHbCsWrap){ return; }
+                if(imHbCsHadOwn){ imHbCsHead.appendChild = imHbCsAppend; }else{ delete imHbCsHead.appendChild; }
+            }catch(e){}
+        };
+        imHbCsWrap = function(n){
+            try{
+                if(n && (n.tagName === "SCRIPT") && (n.id === "imHbConfig") && n.src && imHbCsRe.test(n.src) && (n.src.indexOf("/HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1855.min.js") < 0)){
                     var imHbCsOld = n.src;
-                    n.src = n.src.replace(imHbCsRe, function(m0, p1, p2){ return p1 + "HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1200" + p2; });
-                    delete imHbCsHead.appendChild;
+                    n.src = n.src.replace(imHbCsRe, function(m0, p1, p2){ return p1 + "HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1855" + p2; });
+                    //delete imHbCsHead.appendChild;
+                    imHbCsRestore();
                     if(imHbCsDebug){ console.log("imHb: config predchoziho cyklu presmerovan", imHbCsOld, "->", n.src); }
                 }
             }catch(e){}
             return imHbCsAppend.call(this, n);
         };
-        setTimeout(function(){ try{ if(Object.prototype.hasOwnProperty.call(imHbCsHead, "appendChild")){ delete imHbCsHead.appendChild; } }catch(e){} }, 15000);
+        imHbCsHead.appendChild = imHbCsWrap;
+        //setTimeout(function(){ try{ if(Object.prototype.hasOwnProperty.call(imHbCsHead, "appendChild")){ delete imHbCsHead.appendChild; } }catch(e){} }, 15000);
+        setTimeout(imHbCsRestore, 15000);
     }catch(e){}
 })();
  var checkImGlobalScript = document.querySelector('#imGlobalScript') !== null; if(checkImGlobalScript){}else{ var imGlobalScript = document.createElement('script'); imGlobalScript.type = 'text/javascript'; imGlobalScript.id = 'imGlobalScript'; var imHbRandomParam = Math.floor(Math.random() * 10000) + 1; imGlobalScript.src = 'https://cdn.jsdelivr.net/gh/impression-media/js/imPrebidGlobalVariables3_aws.js?imHbRandomParam='+imHbRandomParam; document.getElementsByTagName('head')[0].appendChild(imGlobalScript);}  var imIpCloudflare = ''; setTimeout(function(){(function() { async function imUrlText(url) { var imCloudflareX = await fetch(url); var imCloudflareY = await imCloudflareX.text(); return imCloudflareY;} imUrlText('https://www.cloudflare.com/cdn-cgi/trace').then(data => {var ipCloudflareLine = data.match(/^ip=(.+)$/m);imIpCloudflare = ipCloudflareLine ? ipCloudflareLine[1].trim() : '';}); })();}, 10);
@@ -781,7 +793,7 @@ var imHbWonBids = imHbWonBids || [];
 var imHbAsocPlacementMidEnable = imHbAsocPlacementMidEnable || [];
 var imHbPlacementEnable = imHbPlacementEnable || [];
 
-            function imGetCookie(name) {var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)'); return v ? v[2] : null;}; function imSetCookie(name,value,days){var d=new Date;d.setTime(d.getTime()+24*60*60*1000*days);document.cookie=name+'='+value+';domain=.off;path=/;expires='+d.toGMTString();};function imTestingParam(t){var n=null,e=[];return location.search.substr(1).split('&').forEach(function(o){(e=o.split('='))[0]===t&&(n=decodeURIComponent(e[1]))}),n};var imtesting = imTestingParam('imtesting');if(imtesting=='start'){imSetCookie('imtesting','dev',1);}if(imtesting=='stop'){imSetCookie('imtesting', '', -1);}function imRemoveTestInfo(){document.getElementById('imtestingInfo').remove();}function imHbUploadConfig(){if(imGetCookie('imtesting')){document.getElementById('imtestingInfo')&&document.getElementById('imtestingInfo').remove();var infoImTesting=document.createElement('div');infoImTesting.id='imtestingInfo',infoImTesting.innerHTML='<a href="https://iprima-hb.impressionmedia.cz/administrace/pages/weby.php?openId=0" style="text-derocation:none; color:white;">TESTING MODE</a><span onclick="imRemoveTestInfo();" style="cursor: pointer;border: 1px solid white;border-radius: 20px 2px 2px;padding: 4px 6px 1px 10px;position: absolute; bottom: 2px;right: 2px;">X</span>',infoImTesting.style.cssText="font-size:12px;line-height:18px;z-index:999999;position:fixed;bottom:3px;right:3px;margin-top:-30px;padding:65px 15px 50px 45px;background:#0000003d;color:white;border-radius:3px;border-top-left-radius:200px;border:1px solid white;box-shadow:1px 1px 1px black;",document.body.appendChild(infoImTesting);;var imConfigId = '0'; var imConfigName = 'HBsetup_off'}else{var imConfigId = '10008'; var imConfigName = 'HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1200'};var imHbScript = document.createElement('script');imHbScript.type = 'text/javascript';imHbScript.id = 'imHbConfig';var imHbRandomParam = Math.floor(Math.random() * 10000) + 1;imHbScript.src = 'https://cdn.jsdelivr.net/gh/HB-1-CDN/js/tmp/js/'+imConfigId+'/'+imConfigName+'.min.js?imHbRandomParam='+imHbRandomParam;document.getElementsByTagName('head')[0].appendChild(imHbScript);}
+            function imGetCookie(name) {var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)'); return v ? v[2] : null;}; function imSetCookie(name,value,days){var d=new Date;d.setTime(d.getTime()+24*60*60*1000*days);document.cookie=name+'='+value+';domain=.off;path=/;expires='+d.toGMTString();};function imTestingParam(t){var n=null,e=[];return location.search.substr(1).split('&').forEach(function(o){(e=o.split('='))[0]===t&&(n=decodeURIComponent(e[1]))}),n};var imtesting = imTestingParam('imtesting');if(imtesting=='start'){imSetCookie('imtesting','dev',1);}if(imtesting=='stop'){imSetCookie('imtesting', '', -1);}function imRemoveTestInfo(){document.getElementById('imtestingInfo').remove();}function imHbUploadConfig(){if(imGetCookie('imtesting')){document.getElementById('imtestingInfo')&&document.getElementById('imtestingInfo').remove();var infoImTesting=document.createElement('div');infoImTesting.id='imtestingInfo',infoImTesting.innerHTML='<a href="https://iprima-hb.impressionmedia.cz/administrace/pages/weby.php?openId=0" style="text-derocation:none; color:white;">TESTING MODE</a><span onclick="imRemoveTestInfo();" style="cursor: pointer;border: 1px solid white;border-radius: 20px 2px 2px;padding: 4px 6px 1px 10px;position: absolute; bottom: 2px;right: 2px;">X</span>',infoImTesting.style.cssText="font-size:12px;line-height:18px;z-index:999999;position:fixed;bottom:3px;right:3px;margin-top:-30px;padding:65px 15px 50px 45px;background:#0000003d;color:white;border-radius:3px;border-top-left-radius:200px;border:1px solid white;box-shadow:1px 1px 1px black;",document.body.appendChild(infoImTesting);;var imConfigId = '0'; var imConfigName = 'HBsetup_off'}else{var imConfigId = '10008'; var imConfigName = 'HBsetup_wwwhybridcz_Hybrid_cz___SAS_bez_MB__od_21_11_2_25__2026_12_06_1855'};var imHbScript = document.createElement('script');imHbScript.type = 'text/javascript';imHbScript.id = 'imHbConfig';var imHbRandomParam = Math.floor(Math.random() * 10000) + 1;imHbScript.src = 'https://cdn.jsdelivr.net/gh/HB-1-CDN/js/tmp/js/'+imConfigId+'/'+imConfigName+'.min.js?imHbRandomParam='+imHbRandomParam;document.getElementsByTagName('head')[0].appendChild(imHbScript);}
     //posledni cyklus nepromazavat    
     var selection = document.body.getAttribute('data-hbmasterscript') !== null;
     if (selection) {       
@@ -810,7 +822,8 @@ var imHbPlacementEnable = imHbPlacementEnable || [];
                   if(imHbPlacementEnable.includes(key)){
                   
                         console.log('resetTargeting resetMid: '+resetMid);
-                        adformtag.resetTargeting(resetMid);
+                        //adformtag.resetTargeting(resetMid);
+                        try { if (typeof adformtag !== 'undefined') { adformtag.resetTargeting(resetMid); } } catch (imHbResetErr) {}
                         
                   }    
             }
